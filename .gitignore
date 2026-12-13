@@ -1,0 +1,7 @@
+# Gizli ayarlar (bu projede kullanılmıyor ama ileride eklenirse yüklenmesin)
+.env
+
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
