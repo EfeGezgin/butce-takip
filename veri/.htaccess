@@ -1,0 +1,3 @@
+# Bu klasördeki JSON dosyalarına tarayıcıdan doğrudan erişimi engeller.
+# Dosyaları sadece PHP okuyup yazabilir.
+Require all denied

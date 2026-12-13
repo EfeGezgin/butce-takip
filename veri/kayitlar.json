@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "baslik": "Burs",
+        "tur": "gelir",
+        "tutar": 3000,
+        "kategori": "Burs",
+        "tarih": "2026-12-01"
+    },
+    {
+        "id": 2,
+        "baslik": "Market alışverişi",
+        "tur": "gider",
+        "tutar": 450.5,
+        "kategori": "Market",
+        "tarih": "2026-12-03"
+    },
+    {
+        "id": 3,
+        "baslik": "Otobüs kartı",
+        "tur": "gider",
+        "tutar": 200,
+        "kategori": "Ulaşım",
+        "tarih": "2026-12-05"
+    }
+]
