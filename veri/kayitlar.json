@@ -5,7 +5,8 @@
         "tur": "gelir",
         "tutar": 3000,
         "kategori": "Burs",
-        "tarih": "2026-12-01"
+        "tarih": "2026-12-01",
+        "kullanici": "demo"
     },
     {
         "id": 2,
@@ -13,7 +14,8 @@
         "tur": "gider",
         "tutar": 450.5,
         "kategori": "Market",
-        "tarih": "2026-12-03"
+        "tarih": "2026-12-03",
+        "kullanici": "demo"
     },
     {
         "id": 3,
@@ -21,7 +23,8 @@
         "tur": "gider",
         "tutar": 200,
         "kategori": "Ulaşım",
-        "tarih": "2026-12-05"
+        "tarih": "2026-12-05",
+        "kullanici": "demo"
     },
     {
         "id": 4,
@@ -29,7 +32,8 @@
         "tur": "gider",
         "tutar": 380,
         "kategori": "Fatura",
-        "tarih": "2026-12-07"
+        "tarih": "2026-12-07",
+        "kullanici": "demo"
     },
     {
         "id": 5,
@@ -37,7 +41,8 @@
         "tur": "gider",
         "tutar": 250,
         "kategori": "Eğlence",
-        "tarih": "2026-12-09"
+        "tarih": "2026-12-09",
+        "kullanici": "demo"
     },
     {
         "id": 6,
@@ -45,7 +50,8 @@
         "tur": "gelir",
         "tutar": 4500,
         "kategori": "Maaş",
-        "tarih": "2026-11-28"
+        "tarih": "2026-11-28",
+        "kullanici": "demo"
     },
     {
         "id": 7,
@@ -53,6 +59,7 @@
         "tur": "gider",
         "tutar": 2500,
         "kategori": "Kira",
-        "tarih": "2026-11-30"
+        "tarih": "2026-11-30",
+        "kullanici": "demo"
     }
 ]

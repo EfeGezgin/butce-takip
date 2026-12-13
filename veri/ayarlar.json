@@ -1,3 +1,5 @@
 {
-    "aylik_limit": 2000
+    "aylik_limitler": {
+        "demo": 2000
+    }
 }
