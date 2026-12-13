@@ -4,6 +4,7 @@ session_start();
 
 define('KAYIT_DOSYASI', __DIR__ . '/veri/kayitlar.json');
 define('KULLANICI_DOSYASI', __DIR__ . '/veri/kullanicilar.json');
+define('AYAR_DOSYASI', __DIR__ . '/veri/ayarlar.json'); // Aylık bütçe limiti burada
 
 // Formda gösterilen ve PHP'de kontrol edilen sabit kategori listesi
 $KATEGORILER = ['Maaş', 'Burs', 'Market', 'Kira', 'Fatura', 'Ulaşım', 'Eğlence', 'Diğer'];
@@ -160,6 +161,22 @@ function formdanKayit($form, $id)
         'kategori' => $form['kategori'],
         'tarih'    => $form['tarih'],
     ];
+}
+
+// "2026-12" gibi bir ay değerinin geçerli olup olmadığını kontrol eder.
+function ayGecerliMi($ay)
+{
+    $parca = explode('-', $ay);
+    return count($parca) === 2 && checkdate((int)$parca[1], 1, (int)$parca[0]);
+}
+
+// "2026-12" -> "Aralık 2026"
+function ayAdi($ay)
+{
+    $aylar = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+              'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+    $parca = explode('-', $ay);
+    return $aylar[(int)$parca[1] - 1] . ' ' . $parca[0];
 }
 
 // Para biçimi: 1.234,50 ₺

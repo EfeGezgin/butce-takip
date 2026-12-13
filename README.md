@@ -10,7 +10,9 @@ Gelir ve giderlerin kaydedildiği, toplam gelir / gider / bakiyenin görüldüğ
 - **CRUD:** Kayıt ekleme, listeleme, düzenleme ve silme.
 - **Kalıcı veri:** Bütün kayıtlar JSON dosyasında saklanır, okuma ve yazmayı PHP yapar.
 - **Özet:** Toplam gelir, toplam gider ve bakiye.
-- **Filtre:** Hepsi / sadece gelirler / sadece giderler.
+- **Filtreler:** Hepsi / gelirler / giderler, açıklamada arama ve ay seçimi.
+- **Kategori grafiği:** Giderlerin kategorilere göre dağılımı (PHP ile hesaplanıp CSS çubuklarıyla gösterilir, kütüphane yok).
+- **Aylık bütçe limiti:** Limit belirlenir; o ayın giderleri limitle karşılaştırılır, %80'de ve limit aşılınca uyarı verilir.
 - **localStorage:** Açık / koyu tema tercihi.
 - **Doğrulama:** Bütün alanlar PHP tarafında kontrol edilir; hatalar ve başarılı işlemler mesajla gösterilir.
 
@@ -40,6 +42,7 @@ Bu hesap yalnızca bu projeye aittir:
 |---|---|
 | `veri/kayitlar.json` | Gelir / gider kayıtları (sentetik örnek veriler) |
 | `veri/kullanicilar.json` | Kullanıcı adı ve parola hashi |
+| `veri/ayarlar.json` | Aylık bütçe limiti |
 | `veri/.htaccess` | `veri` klasörüne tarayıcıdan doğrudan erişimi engeller |
 
 Kayıt alanları: `id`, `baslik` (açıklama), `tur` (gelir/gider), `tutar`, `kategori`, `tarih`.
@@ -53,10 +56,11 @@ JSON dosyası okunamaz veya bozuk olursa uygulama hata mesajı gösterir ve dosy
 |---|---|
 | `fonksiyonlar.php` | Ortak fonksiyonlar: JSON okuma/yazma, oturum kontrolü, mesajlar, doğrulama |
 | `giris.php` / `cikis.php` | Giriş ve çıkış |
-| `index.php` | Kayıt listesi, özet ve filtre |
+| `index.php` | Kayıt listesi, özet kartları, limit, grafik ve filtreler |
 | `ekle.php` | Yeni kayıt ekleme |
 | `duzenle.php` | Kayıt güncelleme |
 | `sil.php` | Kayıt silme (sadece POST) |
+| `limit.php` | Aylık bütçe limitini kaydetme (sadece POST) |
 | `kayit_formu.php` | Ekleme ve düzenlemede ortak kullanılan form |
 | `tercih.js` | localStorage ile tema tercihi |
 | `stil.css` | Tasarım |
