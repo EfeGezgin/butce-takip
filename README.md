@@ -6,7 +6,8 @@ Gelir ve giderlerin kaydedildiği, toplam gelir / gider / bakiyenin görüldüğ
 
 ## Çalışan özellikler
 
-- **Giriş / çıkış:** Parola `password_hash` ile hashlenmiş olarak saklanır, girişte `password_verify` ile kontrol edilir. Giriş durumu PHP session ile tutulur.
+- **Kayıt ol / giriş / çıkış:** Yeni kullanıcı kayıt olabilir. Parola `password_hash` ile hashlenmiş olarak saklanır, girişte `password_verify` ile kontrol edilir. Giriş durumu PHP session ile tutulur.
+- **Kullanıcıya özel veriler:** Her kullanıcı sadece kendi kayıtlarını ve kendi aylık limitini görür; başkasının kaydını düzenleyemez veya silemez.
 - **CRUD:** Kayıt ekleme, listeleme, düzenleme ve silme.
 - **Kalıcı veri:** Bütün kayıtlar JSON dosyasında saklanır, okuma ve yazmayı PHP yapar.
 - **Özet:** Toplam gelir, toplam gider ve bakiye.
@@ -30,7 +31,7 @@ Veritabanı kurulumu gerekmez.
 
 ## Deneme hesabı
 
-Bu hesap yalnızca bu projeye aittir:
+Bu hesap yalnızca bu projeye aittir (isterseniz "Kayıt ol" sayfasından yeni hesap da açabilirsiniz):
 
 | Kullanıcı adı | Parola |
 |---|---|
@@ -42,10 +43,10 @@ Bu hesap yalnızca bu projeye aittir:
 |---|---|
 | `veri/kayitlar.json` | Gelir / gider kayıtları (sentetik örnek veriler) |
 | `veri/kullanicilar.json` | Kullanıcı adı ve parola hashi |
-| `veri/ayarlar.json` | Aylık bütçe limiti |
+| `veri/ayarlar.json` | Kullanıcıların aylık bütçe limitleri |
 | `veri/.htaccess` | `veri` klasörüne tarayıcıdan doğrudan erişimi engeller |
 
-Kayıt alanları: `id`, `baslik` (açıklama), `tur` (gelir/gider), `tutar`, `kategori`, `tarih`.
+Kayıt alanları: `id`, `baslik` (açıklama), `tur` (gelir/gider), `tutar`, `kategori`, `tarih`, `kullanici` (kaydın sahibi).
 Her kaydın değişmeyen bir `id`'si vardır; yeni id = en büyük id + 1.
 
 JSON dosyası okunamaz veya bozuk olursa uygulama hata mesajı gösterir ve dosyanın üzerine boş liste **yazmaz**.
@@ -55,6 +56,7 @@ JSON dosyası okunamaz veya bozuk olursa uygulama hata mesajı gösterir ve dosy
 | Dosya | Görevi |
 |---|---|
 | `fonksiyonlar.php` | Ortak fonksiyonlar: JSON okuma/yazma, oturum kontrolü, mesajlar, doğrulama |
+| `kayit_ol.php` | Yeni kullanıcı kaydı |
 | `giris.php` / `cikis.php` | Giriş ve çıkış |
 | `index.php` | Kayıt listesi, özet kartları, limit, grafik ve filtreler |
 | `ekle.php` | Yeni kayıt ekleme |
@@ -72,6 +74,5 @@ Parola veya giriş bilgisi localStorage'da saklanmaz.
 
 ## Bilinen eksikler
 
-- Üyelik (kayıt olma) ekranı yoktur; hazır deneme hesabı kullanılır.
-- Bütün kayıtlar tek listede tutulur, kullanıcıya göre ayrılmaz.
+- Parola sıfırlama (şifremi unuttum) özelliği yoktur.
 - `veri/.htaccess` koruması Apache (XAMPP/MAMP) ile çalışır.

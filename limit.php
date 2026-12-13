@@ -20,9 +20,11 @@ if ($limit === '') {
     if ($ayarlar === null) {
         mesajEkle('hata', 'Ayar dosyası okunamadı veya bozuk. Limit kaydedilmedi.');
     } else {
-        $ayarlar['aylik_limit'] = round((float)$limit, 2);
+        // Limit, giriş yapan kullanıcının adıyla saklanır
+        $kullanici = $_SESSION['kullanici_adi'];
+        $ayarlar['aylik_limitler'][$kullanici] = round((float)$limit, 2);
         if (jsonYaz(AYAR_DOSYASI, $ayarlar)) {
-            mesajEkle('basari', 'Aylık bütçe limiti ' . paraYaz($ayarlar['aylik_limit']) . ' olarak kaydedildi.');
+            mesajEkle('basari', 'Aylık bütçe limiti ' . paraYaz($ayarlar['aylik_limitler'][$kullanici]) . ' olarak kaydedildi.');
         } else {
             mesajEkle('hata', 'Limit dosyaya yazılamadı.');
         }

@@ -83,17 +83,19 @@ function guvenli($metin)
 // ---------------- KAYIT İŞLEMLERİ ----------------
 
 // id'ye göre kaydın dizideki sırasını bulur. Yoksa -1 döner.
+// Kayıt başka bir kullanıcıya aitse de -1 döner; böylece kimse
+// başkasının kaydını düzenleyemez veya silemez.
 function kayitSirasiBul($kayitlar, $id)
 {
     foreach ($kayitlar as $sira => $kayit) {
-        if ($kayit['id'] == $id) {
+        if ($kayit['id'] == $id && $kayit['kullanici'] === $_SESSION['kullanici_adi']) {
             return $sira;
         }
     }
     return -1;
 }
 
-// Yeni kayıt için benzersiz id üretir: en büyük id + 1.
+// Yeni kayıt (veya kullanıcı) için benzersiz id üretir: en büyük id + 1.
 // Silinen kaydın id'si tekrar kullanılmaz çünkü sıra numarası değil, en büyük id baz alınır.
 function yeniId($kayitlar)
 {
@@ -160,6 +162,7 @@ function formdanKayit($form, $id)
         'tutar'    => round((float)$form['tutar'], 2),
         'kategori' => $form['kategori'],
         'tarih'    => $form['tarih'],
+        'kullanici' => $_SESSION['kullanici_adi'], // Kaydın sahibi
     ];
 }
 

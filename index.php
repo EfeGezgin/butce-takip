@@ -9,8 +9,19 @@ if ($dosyaHatasi) {
     $kayitlar = []; // Sadece ekranda göstermek için; dosyaya YAZILMAZ
 }
 
+// Sadece giriş yapan kullanıcının kayıtları gösterilir
+$kullanici = $_SESSION['kullanici_adi'];
+$benimKayitlarim = [];
+foreach ($kayitlar as $k) {
+    if ($k['kullanici'] === $kullanici) {
+        $benimKayitlarim[] = $k;
+    }
+}
+$kayitlar = $benimKayitlarim; // Bu sayfada sadece okunur, dosyaya yazılmaz
+
+// Her kullanıcının kendi aylık limiti var
 $ayarlar = jsonOku(AYAR_DOSYASI);
-$aylikLimit = $ayarlar['aylik_limit'] ?? 0;
+$aylikLimit = $ayarlar['aylik_limitler'][$kullanici] ?? 0;
 
 // ---------------- 2) FİLTRELERİ AL (GET) ----------------
 // ay   : "2026-12" gibi; boşsa bütün aylar

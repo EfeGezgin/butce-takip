@@ -69,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </label>
         <button type="submit">Giriş Yap</button>
     </form>
+    <p class="not">Hesabın yok mu? <a href="kayit_ol.php">Kayıt ol</a></p>
     <p class="not">Deneme hesabı: <b>demo</b> / <b>demo123</b></p>
 </div>
 <script src="tercih.js"></script>
